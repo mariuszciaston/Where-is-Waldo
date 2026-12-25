@@ -1,5 +1,7 @@
 # Repository Guidelines
 
+See the [project requirements](README.md#project-requirements) for what to build and the [testing references](README.md#testing-references) for guidance on testing routes, controllers, and database operations.
+
 ## Project Structure
 
 This repository uses npm workspaces for two TypeScript applications.
