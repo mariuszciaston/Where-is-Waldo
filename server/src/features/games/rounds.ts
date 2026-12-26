@@ -2,6 +2,7 @@ import type { Prisma } from '../../../generated/prisma/client.js';
 import type { Round } from '../../contracts.js';
 
 import { prisma } from '../../../lib/prisma.js';
+import { qualifies } from '../scores/ranking.js';
 
 export function rounds(now: () => Date) {
 	async function restore(
@@ -25,7 +26,8 @@ export function rounds(now: () => Date) {
 				0,
 				(row.finishedAt ?? now()).getTime() - row.startedAt.getTime(),
 			),
-			eligible: false,
+			eligible:
+				row.status === 'finished' && !row.score && (await qualifies(id, db)),
 			finds: row.finds.map(({ target, targetId }) => ({
 				anchor: { x: target.anchorX, y: target.anchorY },
 				targetId,

@@ -32,6 +32,11 @@ export interface Round {
 	status: 'abandoned' | 'active' | 'finished';
 }
 
+export interface Score {
+	elapsedMs: number;
+	name: string;
+}
+
 export interface Target {
 	id: string;
 	name: string;
