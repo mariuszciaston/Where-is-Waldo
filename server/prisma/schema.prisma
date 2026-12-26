@@ -22,3 +22,61 @@ model Post {
   author    User    @relation(fields: [authorId], references: [id])
   authorId  Int
 }
+
+model Level {
+  id      String   @id
+  name    String
+  image   String
+  width   Int
+  height  Int
+  targets Target[]
+  rounds  Round[]
+}
+
+model Target {
+  id      String @id
+  name    String
+  levelId String
+  level   Level  @relation(fields: [levelId], references: [id])
+  minX    Float
+  maxX    Float
+  minY    Float
+  maxY    Float
+  anchorX Float
+  anchorY Float
+  finds   Find[]
+}
+
+enum RoundStatus {
+  active
+  finished
+  abandoned
+}
+
+/// One active round per owner and level, enforced by a partial index in SQL.
+model Round {
+  id         String      @id @default(uuid())
+  ownerId    String
+  levelId    String
+  level      Level       @relation(fields: [levelId], references: [id])
+  startedAt  DateTime    @default(now())
+  finishedAt DateTime?
+  status     RoundStatus @default(active)
+  finds      Find[]
+  score      Score?
+}
+
+model Find {
+  roundId  String
+  round    Round  @relation(fields: [roundId], references: [id])
+  targetId String
+  target   Target @relation(fields: [targetId], references: [id])
+
+  @@id([roundId, targetId])
+}
+
+model Score {
+  roundId String @id
+  round   Round  @relation(fields: [roundId], references: [id])
+  name    String
+}
