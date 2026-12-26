@@ -63,9 +63,9 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export function formatTime(ms: number) {
-  const whole = Math.floor(ms);
-  const pad = (value: number, size = 2) => String(value).padStart(size, "0");
-  return `${pad(Math.floor(whole / 60000))}:${pad(Math.floor(whole / 1000) % 60)}.${pad(whole % 1000, 3)}`;
+  const seconds = Math.floor(ms / 1000);
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
 }
 
 async function fetchLevels(): Promise<Level[]> {

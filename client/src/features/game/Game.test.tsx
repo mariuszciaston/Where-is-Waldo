@@ -144,7 +144,7 @@ it("waits for decode and reconciles a lost final response without resubmitting",
   expect(await screen.findByText("/rounds/first")).toBeTruthy();
   expect(startCalls).toHaveLength(1);
   await chooseLastTarget();
-  expect(await screen.findByText("00:07.500")).toBeTruthy();
+  expect(await screen.findByText("00:07")).toBeTruthy();
   expect(guessCalls).toHaveLength(1);
 });
 it("dismisses on Escape and outside, retargets and supports keyboard guesses", async () => {
@@ -219,7 +219,7 @@ it("restores finished URLs without starting and decodes afresh on replay", async
   const { load, resolveDecode, round, startCalls } = setup("/rounds/first");
   round.status = "finished";
   round.elapsedMs = 7500;
-  expect(await screen.findByText("00:07.500")).toBeTruthy();
+  expect(await screen.findByText("00:07")).toBeTruthy();
   expect(load).not.toHaveBeenCalled();
   expect(startCalls).toHaveLength(0);
   round.id = "second";

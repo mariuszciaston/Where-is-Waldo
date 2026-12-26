@@ -40,7 +40,7 @@ it("loads once in StrictMode and shows resume, best and unplayed scenes", async 
   expect(
     await screen.findByRole("link", { name: /Resume Beach/ }),
   ).toBeTruthy();
-  expect(screen.getByText(/02:14.000/)).toBeTruthy();
+  expect(screen.getByText(/02:14$/)).toBeTruthy();
   expect(screen.getByText(/No time yet/)).toBeTruthy();
   expect(recordBest("skiing", 150000)).toBe(false);
   expect(best("skiing")).toBe(134000);

@@ -44,7 +44,7 @@ it("saves only the name even when local storage writes fail", async () => {
     return Response.json({ elapsedMs: 7500, name: "Ada" });
   });
   finish();
-  expect(screen.getByText("00:07.500")).toBeTruthy();
+  expect(screen.getByText("00:07")).toBeTruthy();
   expect(
     screen.getByRole("textbox", { name: "Public display name" }),
   ).toBeTruthy();
@@ -79,7 +79,7 @@ it("keeps a faster best on a nonqualifying finish", () => {
   recordBest("beach", 1000);
   finish({ eligible: false });
   expect(screen.queryByRole("textbox")).toBeNull();
-  expect(screen.getByText(/00:01.000/)).toBeTruthy();
+  expect(screen.getByText(/00:01$/)).toBeTruthy();
   expect(best("beach")).toBe(1000);
 });
 it("retries a lost request and explains displacement", async () => {
@@ -128,7 +128,7 @@ it("retries rankings, displays names as text and switches to an empty scene", as
   );
   await userEvent.click(await screen.findByText("Retry"));
   expect(await screen.findByText("<i>Ada</i>")).toBeTruthy();
-  expect(screen.getByText("00:07.500")).toBeTruthy();
+  expect(screen.getByText("00:07")).toBeTruthy();
   await userEvent.click(screen.getByText("Skiing"));
   expect(await screen.findByText(/No scores yet/)).toBeTruthy();
   expect(paths.at(-1)).toBe("/api/levels/ski/scores");
