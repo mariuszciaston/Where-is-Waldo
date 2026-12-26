@@ -30,10 +30,7 @@ export function Gallery() {
     <main data-page="gallery">
       <header>
         <strong>
-          <svg aria-hidden="true" viewBox="0 0 32 32">
-            <circle cx="13" cy="13" r="10" />
-            <path d="m21 21 8 8M9 13h8m-4-4v8" />
-          </svg>
+          <img alt="" src="/images/waldo.png" />
           Where’s Waldo?
         </strong>
         {levels?.[0] && (
