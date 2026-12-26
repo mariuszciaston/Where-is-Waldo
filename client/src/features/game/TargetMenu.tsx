@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 
 import type { Point, Target } from "../../lib/api";
 
+import { targetPortrait } from "./characters";
 import { clamp } from "./geometry";
 
 interface Props {
@@ -73,11 +74,15 @@ export function TargetMenu({ onClose, onPick, point, remaining }: Props) {
       role="dialog"
     >
       <b>Who did you find?</b>
-      {remaining.map((target) => (
-        <button key={target.id} onClick={() => onPick(target.id)}>
-          {target.name}
-        </button>
-      ))}
+      {remaining.map((target) => {
+        const portrait = targetPortrait(target.name);
+        return (
+          <button key={target.id} onClick={() => onPick(target.id)}>
+            {portrait && <img alt="" src={portrait} />}
+            {target.name}
+          </button>
+        );
+      })}
       <button aria-label="Close" onClick={onClose}>
         ×
       </button>

@@ -17,6 +17,7 @@ import {
 import { best } from "../leaderboard/bests";
 import { Results } from "../leaderboard/Results";
 import { Board } from "./Board";
+import { targetPortrait } from "./characters";
 import { TargetMenu } from "./TargetMenu";
 import { problem, restore, type Snapshot, useRound } from "./useRound";
 
@@ -134,11 +135,15 @@ function Play({
           <strong>
             Found {found.size} of {level.targets.length}
           </strong>
-          {level.targets.map((t) => (
-            <span data-found={found.has(t.id)} key={t.id}>
-              {t.name}
-            </span>
-          ))}
+          {level.targets.map((t) => {
+            const portrait = targetPortrait(t.name);
+            return (
+              <span data-found={found.has(t.id)} key={t.id}>
+                {portrait && <img alt="" src={portrait} />}
+                {t.name}
+              </span>
+            );
+          })}
           <button
             disabled={pending || !!error}
             onClick={() => {

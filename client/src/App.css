@@ -256,7 +256,7 @@
     margin-top: 20px;
   }
   aside {
-    width: 190px;
+    width: 230px;
     overflow: auto;
     display: flex;
     flex-direction: column;
@@ -273,7 +273,17 @@
     padding: 13px 10px;
     border-radius: 9px;
     display: flex;
+    align-items: center;
     gap: 7px;
+  }
+  aside span img {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: 1px solid #d5dbe5;
+    border-radius: 10px;
+    background: white;
+    object-fit: cover;
   }
   aside span::before {
     content: "○";
@@ -329,7 +339,7 @@
   [data-game="menu"] {
     position: fixed;
     z-index: 2;
-    width: 202px;
+    width: 236px;
     max-height: calc(100dvh - 16px);
     overflow: auto;
     background: white;
@@ -345,17 +355,29 @@
       padding: 6px 9px;
     }
     button {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       width: 100%;
       text-align: left;
       padding: 10px 9px;
       min-height: 44px;
       border-radius: 7px;
     }
+    button img {
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border: 1px solid #d5dbe5;
+      border-radius: 10px;
+      background: white;
+      object-fit: cover;
+    }
     button:last-child {
       position: absolute;
       right: 4px;
       top: 2px;
+      justify-content: center;
       width: 36px;
       font-size: 20px;
       text-align: center;
@@ -416,12 +438,16 @@
       width: min(475px, 96%);
       text-align: center;
       button:not(:last-child) {
-        display: inline-block;
+        display: inline-flex;
         width: auto;
         text-align: center;
         background: #eef3ff;
         color: #2148af;
         margin: 2px;
+      }
+      button img {
+        width: 32px;
+        height: 32px;
       }
     }
   }
