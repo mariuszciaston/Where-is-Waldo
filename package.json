@@ -14,7 +14,8 @@
 		"format": "prettier --write .",
 		"clean": "concurrently -n \"SERVER,CLIENT\" -c \"red,blue\" \"npm run clean -w server\" \"npm run clean -w client\"",
 		"build": "npm run prisma:generate -w server && concurrently -n \"SERVER,CLIENT\" -c \"red,blue\" \"npm run build -w server\" \"npm run build -w client\"",
-		"start": "concurrently -n \"SERVER,CLIENT\" -c \"red,blue\" \"npm run start -w server\" \"npm run preview -w client\""
+		"start": "concurrently -n \"SERVER,CLIENT\" -c \"red,blue\" \"npm run start -w server\" \"npm run preview -w client\"",
+		"test:e2e": "playwright test"
 	},
 	"keywords": [],
 	"author": "Mariusz Ciastoń",
@@ -22,5 +23,8 @@
 	"description": "",
 	"dependencies": {
 		"concurrently": "^9.2.1"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.66.1"
 	}
 }
