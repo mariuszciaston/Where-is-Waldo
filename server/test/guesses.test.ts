@@ -71,28 +71,32 @@ async function fixture(ids: string[]) {
 	};
 }
 
-it('recognizes the Space Station wizard by his blue hat on the middle deck', async () => {
-	await resetTestDb();
-	await seedScenes(db);
-	const browser = request.agent(createApp());
-	await browser.get('/api/levels').expect(200);
-	const start = await browser
-		.post('/api/levels/space-station/rounds')
-		.expect(200);
-	const guess = async (x: number, y: number) => {
-		const response = await browser
-			.post(`/api/rounds/${(start.body as Round).id}/guesses`)
-			.send({
-				targetId: 'space-station-wizard-whitebeard',
-				x: x / 2560,
-				y: y / 1685,
-			})
-			.expect(200);
-		return (response.body as Reply).hit;
-	};
-	expect(await guess(1763, 747)).toBe(false);
-	expect(await guess(1997, 966)).toBe(true);
-});
+it.each([
+	['beach', 1644, 689, 571, 665, 571],
+	['space-station', 1685, 1997, 966, 1763, 747],
+] as const)(
+	'recognizes the wizard by his blue hat in %s',
+	async (level, height, hatX, hatY, missX, missY) => {
+		await resetTestDb();
+		await seedScenes(db);
+		const browser = request.agent(createApp());
+		await browser.get('/api/levels').expect(200);
+		const start = await browser.post(`/api/levels/${level}/rounds`).expect(200);
+		const guess = async (x: number, y: number) => {
+			const response = await browser
+				.post(`/api/rounds/${(start.body as Round).id}/guesses`)
+				.send({
+					targetId: `${level}-wizard-whitebeard`,
+					x: x / 2560,
+					y: y / height,
+				})
+				.expect(200);
+			return (response.body as Reply).hit;
+		};
+		expect(await guess(missX, missY)).toBe(false);
+		expect(await guess(hatX, hatY)).toBe(true);
+	},
+);
 
 it('counts inclusive corner hits once and serializes concurrent final attempts', async () => {
 	const { advance, restore, submit } = await fixture(['a', 'b']);
