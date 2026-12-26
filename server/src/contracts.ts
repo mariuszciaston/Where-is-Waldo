@@ -1,3 +1,7 @@
+export interface Guess extends Point {
+	targetId: string;
+}
+
 export interface Level {
 	activeRoundId: null | string;
 	height: number;
@@ -7,9 +11,15 @@ export interface Level {
 	targets: Target[];
 	width: number;
 }
+
 export interface Point {
 	x: number;
 	y: number;
+}
+
+export interface Reply {
+	hit: boolean;
+	round: Round;
 }
 
 export interface Round {

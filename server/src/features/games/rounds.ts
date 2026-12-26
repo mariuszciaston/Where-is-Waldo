@@ -1,10 +1,15 @@
+import type { Prisma } from '../../../generated/prisma/client.js';
 import type { Round } from '../../contracts.js';
 
 import { prisma } from '../../../lib/prisma.js';
 
 export function rounds(now: () => Date) {
-	async function restore(ownerId: string, id: string): Promise<Round> {
-		const row = await prisma.round.findFirst({
+	async function restore(
+		ownerId: string,
+		id: string,
+		db: Prisma.TransactionClient = prisma,
+	): Promise<Round> {
+		const row = await db.round.findFirst({
 			include: {
 				finds: {
 					include: { target: { select: { anchorX: true, anchorY: true } } },

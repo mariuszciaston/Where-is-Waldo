@@ -1,6 +1,9 @@
 import { Router } from 'express';
 
+import type { Guess } from '../../contracts.js';
+
 import { owner } from '../../middleware/owner.js';
+import { guess } from './guesses.js';
 import { rounds } from './rounds.js';
 
 export function games(now: () => Date): Router {
@@ -28,6 +31,16 @@ export function games(now: () => Date): Router {
 			await service.restart(
 				res.locals.ownerId as string,
 				req.params.id as string,
+			),
+		);
+	});
+	router.post('/rounds/:id/guesses', owner, async (req, res) => {
+		res.json(
+			await guess(
+				res.locals.ownerId as string,
+				req.params.id as string,
+				req.body as Guess,
+				now,
 			),
 		);
 	});
