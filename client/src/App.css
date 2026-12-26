@@ -207,3 +207,215 @@
     background: #edf1f8;
   }
 }
+
+[data-page="game"] {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 290px;
+  margin: 0 3vw;
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 70px;
+    border-bottom: 1px solid #dfe4ec;
+  }
+  header a {
+    font-size: 26px;
+    padding: 4px;
+  }
+  header a:hover,
+  aside button:hover {
+    color: #2048ce;
+  }
+  h1 {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.04em;
+    margin-right: auto;
+    line-height: 1.05;
+  }
+  time {
+    font: bold 20px monospace;
+  }
+  small,
+  footer {
+    color: #526078;
+    font-size: 14px;
+  }
+  section {
+    display: flex;
+    position: relative;
+    min-height: 0;
+    flex: 1;
+    flex-direction: row-reverse;
+    gap: 22px;
+    margin-top: 20px;
+  }
+  aside {
+    width: 190px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  strong {
+    font-size: 17px;
+    margin: 6px 0;
+  }
+  aside span {
+    background: #edf1f8;
+    padding: 13px 10px;
+    border-radius: 9px;
+    display: flex;
+    gap: 7px;
+  }
+  aside span::before {
+    content: "○";
+    color: #3155ce;
+  }
+  aside [data-found="true"] {
+    background: #e0f3ea;
+    color: #206247;
+  }
+  aside [data-found="true"]::before {
+    content: "✓";
+    color: inherit;
+  }
+  aside button,
+  [data-game="toggle"] {
+    background: white;
+    border: 1px solid #d5dbe5;
+    border-radius: 24px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  [data-game="toggle"] {
+    display: none;
+  }
+  footer {
+    padding: 12px 0;
+    text-align: center;
+    line-height: 18px;
+  }
+  footer button,
+  [role="status"] {
+    font-weight: bold;
+    color: #2048ce;
+  }
+  [data-game="menu"] {
+    position: fixed;
+    z-index: 2;
+    width: 202px;
+    max-height: calc(100dvh - 16px);
+    overflow: auto;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 24px #101d3955;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    b {
+      color: #51627a;
+      display: block;
+      font-size: 13px;
+      padding: 6px 9px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 9px;
+      min-height: 44px;
+      border-radius: 7px;
+    }
+    button:last-child {
+      position: absolute;
+      right: 4px;
+      top: 2px;
+      width: 36px;
+      font-size: 20px;
+      text-align: center;
+      line-height: 1;
+      padding: 0;
+      min-height: 36px;
+    }
+    button:hover,
+    button:focus {
+      color: #1842cc;
+      background: #e8efff;
+    }
+  }
+  @media (max-width: 767px) {
+    header {
+      gap: 6px;
+      min-height: 58px;
+    }
+    header a {
+      padding: 0;
+      font-size: 22px;
+    }
+    small {
+      display: none;
+    }
+    h1 {
+      font-size: clamp(16px, 4vw, 20px);
+    }
+    time {
+      font-size: clamp(15px, 3.8vw, 19px);
+    }
+    section {
+      margin-top: 10px;
+    }
+    [data-game="toggle"] {
+      display: block;
+      font-size: 13px;
+      padding: 0 10px;
+      min-height: 38px;
+    }
+    aside {
+      position: absolute;
+      z-index: 1;
+      right: 6px;
+      top: 6px;
+      max-height: calc(100% - 12px);
+      padding: 10px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 16px #0003;
+    }
+    aside[data-open="false"] {
+      display: none;
+    }
+    aside span {
+      padding: 9px;
+    }
+    footer {
+      font-size: 12px;
+    }
+    [data-game="menu"] {
+      width: min(475px, 96%);
+      text-align: center;
+      button:not(:last-child) {
+        display: inline-block;
+        width: auto;
+        text-align: center;
+        background: #eef3ff;
+        color: #2148af;
+        margin: 2px;
+      }
+    }
+  }
+}
+
+[data-game="menu"][data-compact="true"] {
+  padding-right: 40px;
+  b {
+    display: none;
+  }
+}
