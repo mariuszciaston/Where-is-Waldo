@@ -58,7 +58,9 @@ export const scenes: SceneSeed[] = [
 	]),
 	scene('Space Station', 1685, [
 		['Waldo', 1023, 1033, 1046, 1090, 1036, 1054],
+		['Wenda', 743, 856, 767, 920, 755, 882],
 		['Odlaw', 166, 1148, 197, 1195, 181, 1168],
+		['Wizard Whitebeard', 1988, 957, 2014, 1018, 2001, 980],
 	]),
 ];
 

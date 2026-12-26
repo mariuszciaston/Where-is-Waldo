@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 
 import type { Reply, Round } from '../src/contracts.js';
 
+import { seedScenes } from '../prisma/scenes.js';
 import { createApp } from '../src/app.js';
 import { db, resetTestDb } from './database.js';
 
@@ -69,6 +70,29 @@ async function fixture(ids: string[]) {
 				.send(body),
 	};
 }
+
+it('recognizes the Space Station wizard by his blue hat on the middle deck', async () => {
+	await resetTestDb();
+	await seedScenes(db);
+	const browser = request.agent(createApp());
+	await browser.get('/api/levels').expect(200);
+	const start = await browser
+		.post('/api/levels/space-station/rounds')
+		.expect(200);
+	const guess = async (x: number, y: number) => {
+		const response = await browser
+			.post(`/api/rounds/${(start.body as Round).id}/guesses`)
+			.send({
+				targetId: 'space-station-wizard-whitebeard',
+				x: x / 2560,
+				y: y / 1685,
+			})
+			.expect(200);
+		return (response.body as Reply).hit;
+	};
+	expect(await guess(1763, 747)).toBe(false);
+	expect(await guess(1997, 966)).toBe(true);
+});
 
 it('counts inclusive corner hits once and serializes concurrent final attempts', async () => {
 	const { advance, restore, submit } = await fixture(['a', 'b']);
