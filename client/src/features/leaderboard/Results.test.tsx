@@ -45,7 +45,9 @@ it("saves only the name even when local storage writes fail", async () => {
   });
   finish();
   expect(screen.getByText("00:07.500")).toBeTruthy();
-  expect(screen.getByRole("textbox")).toBeTruthy();
+  expect(
+    screen.getByRole("textbox", { name: "Public display name" }),
+  ).toBeTruthy();
   expect(screen.getByText(/storage unavailable/i)).toBeTruthy();
   await userEvent.type(screen.getByRole("textbox"), " Ada ");
   await userEvent.click(screen.getByRole("button", { name: "Save score" }));
@@ -99,12 +101,14 @@ it("retries a lost request and explains displacement", async () => {
 });
 it("retries rankings, displays names as text and switches to an empty scene", async () => {
   let failed = false;
+  const paths: string[] = [];
   vi.stubGlobal("fetch", async (path: string) => {
     if (path === "/api/levels")
       return Response.json([
         { id: "beach", name: "Beach" },
         { id: "ski", name: "Skiing" },
       ]);
+    paths.push(path);
     if (!failed) {
       failed = true;
       throw Error();
@@ -127,5 +131,6 @@ it("retries rankings, displays names as text and switches to an empty scene", as
   expect(screen.getByText("00:07.500")).toBeTruthy();
   await userEvent.click(screen.getByText("Skiing"));
   expect(await screen.findByText(/No scores yet/)).toBeTruthy();
+  expect(paths.at(-1)).toBe("/api/levels/ski/scores");
   expect(screen.queryByText("<i>Ada</i>")).toBeNull();
 });

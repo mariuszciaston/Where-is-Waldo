@@ -91,3 +91,23 @@ it("locks catalog reads across tabs and refreshes resume IDs after returning", a
   expect((await loadLevels())[0].activeRoundId).toBeNull();
   expect(request).toHaveBeenCalledTimes(2);
 });
+
+it("loads the catalog when the browser denies a lock", async () => {
+  vi.stubGlobal("navigator", {
+    locks: { request: vi.fn().mockRejectedValue(Error("Denied")) },
+  });
+  const fetch = vi.fn().mockResolvedValue(Response.json(levels));
+  vi.stubGlobal("fetch", fetch);
+  await expect(loadLevels()).resolves.toEqual(levels);
+  expect(fetch).toHaveBeenCalledTimes(1);
+});
+
+it("does not retry a failed catalog request inside a lock", async () => {
+  vi.stubGlobal("navigator", {
+    locks: { request: (_name: string, read: () => Promise<unknown>) => read() },
+  });
+  const fetch = vi.fn().mockRejectedValue(Error("Offline"));
+  vi.stubGlobal("fetch", fetch);
+  await expect(loadLevels()).rejects.toThrow("Offline");
+  expect(fetch).toHaveBeenCalledTimes(1);
+});

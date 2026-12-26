@@ -83,6 +83,7 @@ it("resizes markers and suppresses taps throughout a pinch", () => {
   fireEvent.pointerDown(viewport, pointer(2, 160));
   fireEvent.pointerMove(viewport, pointer(2, 260));
   expect(layer.style.width).toBe("400px");
+  expect(parseFloat(layer.style.left) + 400 * 0.5).toBeCloseTo(150);
   fireEvent.pointerUp(viewport, pointer(2, 260));
   fireEvent.pointerUp(viewport, pointer(1, 60));
   expect(onTarget).not.toHaveBeenCalledWith(

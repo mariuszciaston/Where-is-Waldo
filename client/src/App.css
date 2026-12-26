@@ -394,12 +394,18 @@
       background: #e8efff;
     }
   }
+  aside small {
+    display: none;
+  }
   @media (max-width: 767px) {
     header {
       gap: 6px;
       min-height: 58px;
     }
-    small {
+    aside small {
+      display: block;
+    }
+    header small {
       display: none;
     }
     h1 {
@@ -419,7 +425,7 @@
     }
     aside {
       position: absolute;
-      z-index: 1;
+      z-index: 2;
       right: 6px;
       top: 6px;
       max-height: calc(100% - 12px);

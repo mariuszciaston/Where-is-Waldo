@@ -45,10 +45,12 @@ it('concurrent starts resume one timed round and restore only owned markers', as
 });
 
 it('restarts atomically and rejects stale restarts', async () => {
-	const browser = request.agent(createApp(() => new Date(0)));
+	let time = 0;
+	const browser = request.agent(createApp(() => new Date(time)));
 	await browser.get('/api/levels').expect(200);
 	const first = (await browser.post(startPath).expect(200)).body as Round;
 	const path = '/api/rounds/' + first.id;
+	time = 500;
 	const results = await Promise.all([
 		browser.post(path + '/restart'),
 		browser.post(path + '/restart'),
@@ -63,11 +65,12 @@ it('restarts atomically and rejects stale restarts', async () => {
 		finds: [],
 		status: 'active',
 	});
+	time = 900;
 	await browser
 		.get(path)
 		.expect(200)
 		.expect(({ body }) => {
-			expect(body).toMatchObject({ status: 'abandoned' });
+			expect(body).toMatchObject({ elapsedMs: 500, status: 'abandoned' });
 		});
 	expect(await db.round.count()).toBe(2);
 });

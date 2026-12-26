@@ -5,6 +5,7 @@ import { loadEnvFile } from "node:process";
 import { existsSync } from "node:fs";
 import pg from "pg";
 import { createServer } from "vite";
+import { closeAll } from "./cleanup.js";
 import { assertTestUrl } from "../server/test/testUrl.js";
 
 export default async function setup() {
@@ -31,7 +32,7 @@ export default async function setup() {
     () => admin.query(`DROP DATABASE "${name}" WITH (FORCE)`),
   ];
   async function teardown() {
-    for (const close of cleanup.reverse()) await close();
+    await closeAll(cleanup);
   }
   try {
     execFileSync("npm", ["run", "prisma:deploy", "-w", "server"], {

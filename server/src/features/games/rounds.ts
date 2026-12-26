@@ -62,7 +62,7 @@ export function rounds(now: () => Date) {
 		const replacement = await prisma.$transaction(async (tx) => {
 			// UPDATE locks the row and rechecks status after any competing writer.
 			const [previous] = await tx.round.updateManyAndReturn({
-				data: { status: 'abandoned' },
+				data: { finishedAt: now(), status: 'abandoned' },
 				select: { levelId: true },
 				where: { id, ownerId, status: 'active' },
 			});

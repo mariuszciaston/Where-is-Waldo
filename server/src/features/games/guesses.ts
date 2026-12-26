@@ -21,8 +21,10 @@ export async function guess(
 		invalid();
 	const { targetId, x, y } = input;
 	return prisma.$transaction(async (tx) => {
-		const [round] = await tx.$queryRaw<{ levelId: string; status: string }[]>`
-			SELECT "levelId", status FROM "Round"
+		const [round] = await tx.$queryRaw<
+			{ levelId: string; startedAt: Date; status: string }[]
+		>`
+			SELECT "levelId", status, "startedAt" FROM "Round"
 			WHERE id = ${id} AND "ownerId" = ${ownerId}
 			FOR UPDATE`;
 		if (!round) throw Object.assign(new Error('Not found'), { status: 404 });
@@ -48,7 +50,12 @@ export async function guess(
 				const total = await tx.target.count({ where: { levelId } });
 				if (found === total)
 					await tx.round.update({
-						data: { finishedAt: now(), status: 'finished' },
+						data: {
+							finishedAt: new Date(
+								Math.max(now().getTime(), round.startedAt.getTime()),
+							),
+							status: 'finished',
+						},
 						where: { id },
 					});
 			}

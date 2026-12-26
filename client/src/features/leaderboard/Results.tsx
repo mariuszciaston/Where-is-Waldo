@@ -85,8 +85,9 @@ function Publication({ round }: { round: Round }) {
       }}
     >
       <h2>You made the top ten!</h2>
+      <p>Enter a name to publish your score or skip to keep it private.</p>
       <label>
-        Public display name (optional)
+        Public display name
         <input
           autoComplete="off"
           disabled={state === "saving"}

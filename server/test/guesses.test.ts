@@ -131,3 +131,20 @@ it('rejects guesses on another browser’s round or an abandoned round', async (
 	await browser.post(path + '/restart').expect(200);
 	await submit(first).expect(409);
 });
+
+it('accepts zero coordinates as a valid miss', async () => {
+	const { submit } = await fixture(['a']);
+	const response = await submit({ targetId: 'a', x: 0, y: 0 }).expect(200);
+	expect(response.body).toMatchObject({ hit: false, round: { finds: [] } });
+});
+
+it('never publishes a negative time after a clock rollback', async () => {
+	const { advance, browser, path, submit } = await fixture(['a']);
+	advance(-1000);
+	await submit(first).expect(200);
+	const response = await browser
+		.post(path + '/score')
+		.send({ name: 'Ada' })
+		.expect(200);
+	expect(response.body).toMatchObject({ elapsedMs: 0 });
+});

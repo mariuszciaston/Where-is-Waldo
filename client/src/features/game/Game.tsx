@@ -103,6 +103,10 @@ function Play({
     return <Results key={round.id} round={round} />;
   const found = new Set(round.finds.map((f) => f.targetId));
   const personal = best(level.id);
+  const bestLabel =
+    personal === null
+      ? "No time yet"
+      : "Personal best · " + formatTime(personal);
   return (
     <main data-page="game">
       <header>
@@ -117,11 +121,7 @@ function Play({
           </svg>
         </button>
         <h1>{level.name}</h1>
-        <small>
-          {personal === null
-            ? "No time yet"
-            : "Personal best · " + formatTime(personal)}
-        </small>
+        <small>{bestLabel}</small>
         <button
           aria-expanded={open}
           data-game="toggle"
@@ -133,6 +133,7 @@ function Play({
       </header>
       <section>
         <aside data-open={open}>
+          <small>{bestLabel}</small>
           <strong>
             Found {found.size} of {level.targets.length}
           </strong>

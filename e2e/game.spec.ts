@@ -30,6 +30,24 @@ async function bounds(image: Locator) {
   return box;
 }
 
+async function checkMarker(
+  image: Locator,
+  marker: Locator,
+  target: { anchorX: number; anchorY: number },
+) {
+  await expect(marker).toBeVisible();
+  await expect
+    .poll(async () => {
+      const box = await bounds(image);
+      const pin = await bounds(marker);
+      return Math.max(
+        Math.abs(pin.x + pin.width / 2 - box.x - box.width * target.anchorX),
+        Math.abs(pin.y + pin.height / 2 - box.y - box.height * target.anchorY),
+      );
+    })
+    .toBeLessThan(1);
+}
+
 async function pan(
   page: Page,
   touch: boolean,
@@ -170,16 +188,46 @@ for (const scene of scenes) {
             })
             .toBeLessThan(0.1);
         }
+        if (index === 0) {
+          const viewport = page.viewportSize()!;
+          await page.setViewportSize({
+            width: viewport.width + 80,
+            height: viewport.height + 80,
+          });
+          await expect
+            .poll(async () => (await bounds(image)).width)
+            .not.toBe(fit.width);
+          await checkMarker(image, marker, target);
+          await page.setViewportSize(viewport);
+        }
         await page.reload();
         for (const found of scene.targets.slice(0, index + 1)) {
-          await expect(page.getByLabel("Found " + found.name)).toBeVisible();
+          await checkMarker(
+            image,
+            page.getByLabel("Found " + found.name),
+            found,
+          );
         }
       }
       await expect(page.getByText("Everyone found!")).toBeVisible();
+      const time = await page.locator("time").innerText();
       await capture("results");
       await page.getByRole("textbox").fill("Finder");
       await activate(button("Save score"));
       await expect(page.getByText("Score saved")).toBeVisible();
+      if (touch && scene.id === "beach" && !zoom) {
+        await activate(page.getByRole("link", { name: "Replay" }));
+        await page.setViewportSize({ width: 640, height: 320 });
+        await activate(button("Targets"));
+        const panel = page.getByRole("complementary");
+        await expect(panel).toBeVisible();
+        await button("Restart").scrollIntoViewIfNeeded();
+        await capture("landscape");
+        await button("Restart").tap({ trial: true, timeout: 3000 });
+        const personal = panel.getByText("Personal best · " + time);
+        await personal.scrollIntoViewIfNeeded();
+        await expect(personal).toBeInViewport();
+      }
     });
   }
 }

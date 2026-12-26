@@ -70,9 +70,17 @@ export function formatTime(ms: number) {
 
 async function fetchLevels(): Promise<Level[]> {
   const read = () => api<Level[]>("/levels");
-  return navigator.locks
-    ? await navigator.locks.request("waldo-catalog", read)
-    : read();
+  let acquired = false;
+  try {
+    if (navigator.locks)
+      return await navigator.locks.request("waldo-catalog", () => {
+        acquired = true;
+        return read();
+      });
+  } catch (error) {
+    if (acquired) throw error;
+  }
+  return read();
 }
 
 let pending: Promise<Level[]> | undefined;
