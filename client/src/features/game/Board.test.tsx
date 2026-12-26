@@ -131,3 +131,19 @@ it("suppresses canceled pinch pointers until all lift, then accepts a fresh tap"
   fireEvent.pointerUp(viewport, pointer(3, 110));
   expect(onTarget).toHaveBeenLastCalledWith({ x: 0.25, y: 0.5 });
 });
+
+it("suppresses overlapping touches on controls until every finger lifts", () => {
+  const { onTarget, pointer, viewport } = setup();
+  const control = screen.getByLabelText("Zoom in");
+  const touch = (id: number) => ({ ...pointer(id, 110), pointerType: "touch" });
+  fireEvent.pointerDown(viewport, touch(1));
+  fireEvent.pointerDown(control, touch(2));
+  fireEvent.pointerUp(viewport, touch(1));
+  fireEvent.pointerDown(viewport, touch(3));
+  fireEvent.pointerUp(control, touch(2));
+  fireEvent.pointerUp(viewport, touch(3));
+  expect(onTarget).not.toHaveBeenCalledWith(expect.anything());
+  fireEvent.pointerDown(viewport, touch(4));
+  fireEvent.pointerUp(viewport, touch(4));
+  expect(onTarget).toHaveBeenLastCalledWith({ x: 0.25, y: 0.5 });
+});

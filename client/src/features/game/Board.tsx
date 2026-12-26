@@ -49,6 +49,27 @@ export function Board({
   const pointers = useRef(new Map<number, Point>());
   const suppress = useRef(false);
 
+  // Count contacts outside the scene too, but only pan with captured pointers.
+  // Reset suppression on the next fresh press, after the last pointerup.
+  useLayoutEffect(() => {
+    const contacts = new Set<number>();
+    function press(event: globalThis.PointerEvent) {
+      contacts.add(event.pointerId);
+      suppress.current = contacts.size > 1;
+    }
+    function release(event: globalThis.PointerEvent) {
+      contacts.delete(event.pointerId);
+    }
+    document.addEventListener("pointerdown", press, true);
+    document.addEventListener("pointerup", release, true);
+    document.addEventListener("pointercancel", release, true);
+    return () => {
+      document.removeEventListener("pointerdown", press, true);
+      document.removeEventListener("pointerup", release, true);
+      document.removeEventListener("pointercancel", release, true);
+    };
+  }, []);
+
   function select(p: null | Point) {
     if (p) setCursor(p);
     if (target === undefined) setSelection(p);
@@ -114,7 +135,6 @@ export function Board({
     const points = pointers.current;
     event.currentTarget.setPointerCapture(event.pointerId);
     points.set(event.pointerId, relative(event, event.currentTarget));
-    suppress.current = points.size > 1;
     if (suppress.current || selected) select(null);
   }
 
