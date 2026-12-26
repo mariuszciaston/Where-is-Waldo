@@ -16,16 +16,29 @@ export function TargetMenu({ onClose, onPick, point, remaining }: Props) {
   useLayoutEffect(() => {
     const panel = menu.current!;
     panel.querySelector("button")?.focus({ preventScroll: true });
-    function outside(event: PointerEvent) {
-      if (!panel.contains(event.target as Node)) onClose();
+    let contact: number | undefined;
+    function press(event: PointerEvent) {
+      // Unmount before either overlapping press can generate a click.
+      if (contact !== undefined || !panel.contains(event.target as Node)) {
+        onClose();
+        return;
+      }
+      contact = event.pointerId;
+    }
+    function release(event: PointerEvent) {
+      if (contact === event.pointerId) contact = undefined;
     }
     function escape(event: KeyboardEvent) {
       if (event.key === "Escape") onClose();
     }
-    document.addEventListener("pointerdown", outside);
+    document.addEventListener("pointerdown", press, true);
+    document.addEventListener("pointerup", release, true);
+    document.addEventListener("pointercancel", release, true);
     document.addEventListener("keydown", escape);
     return () => {
-      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("pointerdown", press, true);
+      document.removeEventListener("pointerup", release, true);
+      document.removeEventListener("pointercancel", release, true);
       document.removeEventListener("keydown", escape);
     };
   }, [onClose]);

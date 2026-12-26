@@ -36,7 +36,10 @@ export function useRound(level: Level, id?: string, initial?: Snapshot) {
   const [message, setMessage] = useState("");
   const busy = useRef(false);
   const mounted = useRef(false);
-  async function run(action: () => Promise<Snapshot>, guess?: Guess) {
+  async function run(
+    action: () => Promise<Snapshot & { hit?: boolean }>,
+    guess?: Guess,
+  ) {
     if (busy.current) return;
     busy.current = true;
     setPending(true);
@@ -48,7 +51,8 @@ export function useRound(level: Level, id?: string, initial?: Snapshot) {
       setSnapshot(next);
       if (
         guess &&
-        next.round.finds.some((find) => find.targetId === guess.targetId)
+        (next.hit ??
+          next.round.finds.some((find) => find.targetId === guess.targetId))
       ) {
         setMessage(
           "Found " +
@@ -107,7 +111,11 @@ export function useRound(level: Level, id?: string, initial?: Snapshot) {
           method: "POST",
         });
         if (mounted.current && !reply.hit) setMessage("Try again");
-        return { received: performance.now(), round: reply.round };
+        return {
+          hit: reply.hit,
+          received: performance.now(),
+          round: reply.round,
+        };
       } catch (reason) {
         if (
           reason instanceof ApiError &&

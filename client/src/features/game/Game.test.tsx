@@ -229,3 +229,35 @@ it("restores finished URLs without starting and decodes afresh on replay", async
   expect(await screen.findByText("/rounds/second")).toBeTruthy();
   expect(startCalls).toHaveLength(1);
 });
+
+it("suppresses overlapping menu touches and accepts a fresh tap", async () => {
+  const { guessCalls, resolveDecode, round } = setup();
+  round.finds = [];
+  await resolveDecode();
+  await screen.findByRole("application");
+  select();
+  const first = screen.getByRole("button", { name: "One" });
+  const second = screen.getByRole("button", { name: "Two" });
+  const a = { pointerId: 2, pointerType: "touch" };
+  const b = { pointerId: 3, pointerType: "touch" };
+  fireEvent.pointerDown(first, a);
+  fireEvent.pointerDown(second, b);
+  fireEvent.pointerUp(document, a);
+  fireEvent.click(first);
+  fireEvent.pointerUp(document, b);
+  fireEvent.click(second);
+  expect(guessCalls).toHaveLength(0);
+  await chooseLastTarget();
+  expect(guessCalls).toHaveLength(1);
+});
+
+it("respects an explicit miss when another tab found the target", async () => {
+  const { resolveDecode, round } = setup();
+  round.finds = [];
+  await resolveDecode();
+  await screen.findByRole("application");
+  round.finds.push({ anchor: { x: 0.4, y: 0.5 }, targetId: "two" });
+  await chooseLastTarget();
+  expect(await screen.findByLabelText("Found Two")).toBeTruthy();
+  expect(screen.getByText("Try again")).toBeTruthy();
+});
