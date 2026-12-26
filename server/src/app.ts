@@ -1,5 +1,6 @@
 import express, { type ErrorRequestHandler, type Express } from 'express';
 
+import { games } from './features/games/routes.js';
 import { levels } from './features/levels/routes.js';
 
 const handleError: ErrorRequestHandler = (err: unknown, _req, res, _next) => {
@@ -16,10 +17,11 @@ const handleError: ErrorRequestHandler = (err: unknown, _req, res, _next) => {
 	});
 };
 
-export function createApp(_now?: () => Date): Express {
+export function createApp(now: () => Date = () => new Date()): Express {
 	const app = express();
 	app.use(express.json());
 	app.use('/api/levels', levels);
+	app.use('/api', games(now));
 	app.use((_req, res) => {
 		res.status(404).json({ error: 'Not found' });
 	});
