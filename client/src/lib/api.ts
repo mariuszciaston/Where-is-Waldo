@@ -1,0 +1,88 @@
+export interface Guess extends Point {
+  targetId: string;
+}
+
+export interface Level {
+  activeRoundId: null | string;
+  height: number;
+  id: string;
+  image: string;
+  name: string;
+  targets: Target[];
+  width: number;
+}
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export interface Reply {
+  hit: boolean;
+  round: Round;
+}
+
+export interface Round {
+  elapsedMs: number;
+  eligible: boolean;
+  finds: { anchor: Point; targetId: string }[];
+  id: string;
+  levelId: string;
+  published: boolean;
+  status: "abandoned" | "active" | "finished";
+}
+
+export interface Score {
+  elapsedMs: number;
+  name: string;
+}
+
+export interface Target {
+  id: string;
+  name: string;
+}
+
+export class ApiError extends Error {
+  readonly status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const headers = new Headers(init?.headers);
+  if (typeof init?.body === "string" && !headers.has("Content-Type"))
+    headers.set("Content-Type", "application/json");
+  const response = await fetch(`/api${path}`, { ...init, headers });
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    throw new ApiError(response.status, body?.error ?? response.statusText);
+  }
+  return response.json();
+}
+
+export function formatTime(ms: number) {
+  const whole = Math.floor(ms);
+  const pad = (value: number, size = 2) => String(value).padStart(size, "0");
+  return `${pad(Math.floor(whole / 60000))}:${pad(Math.floor(whole / 1000) % 60)}.${pad(whole % 1000, 3)}`;
+}
+
+async function fetchLevels(): Promise<Level[]> {
+  const read = () => api<Level[]>("/levels");
+  return navigator.locks
+    ? await navigator.locks.request("waldo-catalog", read)
+    : read();
+}
+
+let pending: Promise<Level[]> | undefined;
+export function loadLevels(): Promise<Level[]> {
+  // The first response sets the shared browser cookie. Let other tabs see
+  // it before fetching, and only reuse requests while they are pending.
+  if (!pending) {
+    pending = fetchLevels().finally(() => {
+      pending = undefined;
+    });
+  }
+  return pending;
+}
