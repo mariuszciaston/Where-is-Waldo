@@ -224,11 +224,7 @@
     min-height: 70px;
     border-bottom: 1px solid #dfe4ec;
   }
-  header a {
-    font-size: 26px;
-    padding: 4px;
-  }
-  header a:hover,
+  header button:hover,
   aside button:hover {
     color: #2048ce;
   }
@@ -288,6 +284,7 @@
     content: "✓";
     color: inherit;
   }
+  header button,
   aside button,
   [data-game="toggle"] {
     background: white;
@@ -297,6 +294,21 @@
     padding: 0 14px;
     font-size: 14px;
     font-weight: bold;
+  }
+  header button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+  header button svg {
+    width: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   [data-game="toggle"] {
     display: none;
@@ -358,10 +370,6 @@
     header {
       gap: 6px;
       min-height: 58px;
-    }
-    header a {
-      padding: 0;
-      font-size: 22px;
     }
     small {
       display: none;

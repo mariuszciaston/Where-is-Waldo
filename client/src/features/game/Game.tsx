@@ -105,9 +105,15 @@ function Play({
   return (
     <main data-page="game">
       <header>
-        <Link aria-label="Back to gallery" to="/">
-          ←
-        </Link>
+        <button
+          aria-label="Back to gallery"
+          onClick={() => void navigate("/")}
+          type="button"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+        </button>
         <h1>{level.name}</h1>
         <small>
           {personal === null

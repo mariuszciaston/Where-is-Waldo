@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useParams } from "react-router-dom";
+import { NavLink, useNavigate, useParams } from "react-router-dom";
 
 import {
   api,
@@ -12,11 +12,20 @@ import "./scores.css";
 
 export function Leaderboard() {
   const { levelId } = useParams();
+  const navigate = useNavigate();
   const [attempt, setAttempt] = useState(0);
   return (
     <main data-page="scores">
       <header>
-        <Link to="/">← Gallery</Link>
+        <button
+          aria-label="Back to gallery"
+          onClick={() => void navigate("/")}
+          type="button"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
+        </button>
       </header>
       <h1>Leaderboard</h1>
       <Rankings
