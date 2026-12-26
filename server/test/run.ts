@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { execFileSync } from 'node:child_process';
 
-import { assertTestUrl } from './database.js';
+import { assertTestUrl } from './testUrl.js';
 
 const url = process.env.TEST_DATABASE_URL ?? '';
 process.env.DEVELOPMENT_DATABASE_URL = process.env.DATABASE_URL ?? '';

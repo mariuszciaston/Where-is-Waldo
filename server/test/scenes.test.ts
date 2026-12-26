@@ -50,3 +50,18 @@ it('refuses the development database even with a test suffix', () => {
 		vi.unstubAllEnvs();
 	}
 });
+
+it('requires a launcher snapshot before clearing game rows', async () => {
+	await seedScenes(db);
+	try {
+		vi.stubEnv('DEVELOPMENT_DATABASE_URL', undefined);
+		await expect(resetTestDb()).rejects.toThrow('Run tests through npm test');
+		expect(await db.level.count()).toBe(scenes.length);
+
+		vi.stubEnv('DEVELOPMENT_DATABASE_URL', '');
+		await resetTestDb();
+		expect(await db.level.count()).toBe(0);
+	} finally {
+		vi.unstubAllEnvs();
+	}
+});
