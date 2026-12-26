@@ -108,6 +108,7 @@ function Play({
       <header>
         <button
           aria-label="Back to gallery"
+          data-game="back"
           onClick={() => void navigate("/")}
           type="button"
         >
