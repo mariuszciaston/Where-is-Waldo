@@ -8,6 +8,7 @@ import {
   type Round,
   type Score,
 } from "../../lib/api";
+import { SiteHeader } from "../../SiteHeader";
 import { best, recordBest } from "./bests";
 import "./scores.css";
 
@@ -25,9 +26,7 @@ export function Results({ round }: { round: Round }) {
   }, [elapsedMs, levelId]);
   return (
     <main data-page="scores">
-      <header>
-        <Link to="/">← Gallery</Link>
-      </header>
+      <SiteHeader levelId={levelId} />
       <div aria-atomic="true" role="status">
         <h1>Everyone found!</h1>
         <time>{formatTime(elapsedMs)}</time>

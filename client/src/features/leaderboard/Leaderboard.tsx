@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, useNavigate, useParams } from "react-router-dom";
+import { NavLink, useParams } from "react-router-dom";
 
 import {
   api,
@@ -8,26 +8,17 @@ import {
   loadLevels,
   type Score,
 } from "../../lib/api";
+import { SiteHeader } from "../../SiteHeader";
 import "./scores.css";
 
 export function Leaderboard() {
   const { levelId } = useParams();
-  const navigate = useNavigate();
   const [attempt, setAttempt] = useState(0);
   return (
     <main data-page="scores">
-      <header>
-        <button
-          aria-label="Back to gallery"
-          onClick={() => void navigate("/")}
-          type="button"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M20 12H4m7-7-7 7 7 7" />
-          </svg>
-        </button>
-      </header>
+      <SiteHeader levelId={levelId} />
       <h1>Leaderboard</h1>
+      <p data-intro="">The ten fastest times for each scene.</p>
       <Rankings
         key={levelId + "-" + attempt}
         levelId={levelId}

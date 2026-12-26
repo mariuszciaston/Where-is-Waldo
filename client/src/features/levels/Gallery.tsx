@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { formatTime, type Level, loadLevels } from "../../lib/api";
+import { SiteHeader, Trophy } from "../../SiteHeader";
 import { best } from "../leaderboard/bests";
 
 export function Gallery() {
@@ -28,22 +29,9 @@ export function Gallery() {
   }, [attempt]);
   return (
     <main data-page="gallery">
-      <header>
-        <strong>
-          <img alt="" src="/images/waldo.png" />
-          Where’s Waldo?
-        </strong>
-        {levels?.[0] && (
-          <Link to={`/scores/${levels[0].id}`}>
-            Leaderboards
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M5 19 19 5M6 5h13v13" />
-            </svg>
-          </Link>
-        )}
-      </header>
+      <SiteHeader levelId={levels?.[0]?.id} />
       <h1>Choose a scene</h1>
-      <p>Find all the characters as fast as you can.</p>
+      <p data-intro="">Find all the characters as fast as you can.</p>
       {!levels ? (
         <p role="status">Loading scenes…</p>
       ) : levels.length ? (
@@ -104,9 +92,7 @@ function Scene({ level }: { level: Level }) {
         </span>
       </Link>
       <Link aria-label={level.name + " leaderboard"} to={`/scores/${level.id}`}>
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 2v6m-4 1h8" />
-        </svg>
+        <Trophy />
         Leaderboard
       </Link>
     </article>

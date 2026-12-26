@@ -1,123 +1,76 @@
 [data-page="gallery"] {
-  width: min(90%, 1100px);
-  margin: auto;
-  padding-bottom: 60px;
-
-  header,
-  strong,
-  a,
-  span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  header {
-    justify-content: space-between;
-    border-bottom: 1px solid #8794ab66;
-    padding: 20px 0;
-    font-size: 14px;
-    font-weight: bold;
-  }
-  strong {
-    font-size: clamp(17px, 3vw, 25px);
-    letter-spacing: -0.05em;
-  }
-  svg {
-    width: 1.2em;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  strong img {
-    width: 1.5em;
-    height: 1.5em;
-    aspect-ratio: auto;
-    object-fit: contain;
-    border-radius: 0;
-  }
-  h1,
-  h2 {
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -0.05em;
-  }
-  h1 {
-    font-size: clamp(37px, 6vw, 74px);
-    margin: 48px 0 14px;
-  }
-  > p {
-    font-size: clamp(16px, 2vw, 19px);
-    margin-bottom: 36px;
-    color: #455470;
-  }
   section {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    gap: clamp(12px, 2vw, 24px);
   }
   article {
     position: relative;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 3px 8px #15244008;
+    --inset: clamp(12px, 1.5vw, 22px);
   }
   article a:first-child {
     display: block;
-    border-radius: 12px;
+    border-radius: inherit;
+    padding-bottom: var(--inset);
   }
-  img {
+  article img {
     width: 100%;
     aspect-ratio: 1.55;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 15px 15px 0 0;
   }
   h2 {
-    font-size: 29px;
-    margin: 20px 0 7px;
+    font-size: clamp(24px, 2.3vw, 30px);
+    margin: 20px var(--inset) 7px;
   }
   article p {
+    margin-inline: var(--inset);
     color: #455470;
     font-size: 15px;
-    font-variant-numeric: tabular-nums;
   }
-  span,
+  article span,
   article a:last-child,
   button {
-    color: #2048ce;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
     font-weight: bold;
     min-height: 44px;
   }
-  span {
-    margin-top: 10px;
-    width: fit-content;
-    font-size: 17px;
+  article span {
+    margin: 20px 0 0 var(--inset);
+    padding: 0 16px;
+    border-radius: 24px;
+    background: var(--accent);
+    color: white;
   }
   article a:last-child {
     position: absolute;
-    bottom: 0;
-    right: 0;
+    bottom: var(--inset);
+    right: var(--inset);
     font-size: 14px;
-    gap: 5px;
   }
-  a:hover span,
-  a:last-child:hover,
+  article a:first-child:hover span {
+    background: #15369f;
+  }
+  article a:last-child:hover,
   button:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  a:hover img {
-    box-shadow: 0 4px 16px #15244024;
+  > p:not([data-intro]) {
+    margin-top: 24px;
   }
-  @media (max-width: 800px) {
-    max-width: 460px;
+  @media (max-width: 860px) {
     section {
       grid-template-columns: 1fr;
-    }
-    h1 {
-      margin-top: 32px;
-    }
-    header a {
-      font-size: 12px;
-      gap: 3px;
+      max-width: 520px;
+      gap: 22px;
     }
   }
 }
@@ -155,7 +108,7 @@
     pointer-events: none;
     border: 2px solid white;
     box-shadow:
-      0 0 0 2px #2048ce,
+      0 0 0 2px var(--accent),
       0 1px 5px #0007;
     width: 26px;
     height: 26px;
@@ -173,7 +126,7 @@
     content: "";
     width: 4px;
     height: 4px;
-    background: #2048ce;
+    background: var(--accent);
     outline: 1px solid white;
     border-radius: 50%;
   }
@@ -209,8 +162,8 @@
     padding: 0 13px;
   }
   button:hover {
-    color: #2048ce;
-    background: #edf1f8;
+    color: var(--accent);
+    background: var(--tint);
   }
 }
 
@@ -219,27 +172,38 @@
   flex-direction: column;
   height: 100dvh;
   min-height: 290px;
-  margin: 0 3vw;
+  padding: 0;
   header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 70px;
-    border-bottom: 1px solid #dfe4ec;
+    position: relative;
+    gap: 12px;
+  }
+  header [data-brand] {
+    border-right: 1px solid var(--line);
+    padding-right: 16px;
+  }
+  @media (max-width: 1100px) {
+    header [data-brand] span {
+      display: none;
+    }
   }
   header button:hover,
   aside button:hover {
-    color: #2048ce;
+    color: var(--accent);
   }
   h1 {
     font-weight: 800;
     font-size: 22px;
     letter-spacing: -0.04em;
-    margin-right: auto;
+    margin: 0 auto 0 0;
     line-height: 1.05;
   }
   time {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     font: bold 20px monospace;
+    color: var(--accent);
+    white-space: nowrap;
   }
   small,
   footer {
@@ -256,7 +220,8 @@
     margin-top: 20px;
   }
   aside {
-    width: 230px;
+    width: 252px;
+    border-radius: 16px;
     overflow: auto;
     display: flex;
     flex-direction: column;
@@ -269,7 +234,7 @@
     margin: 6px 0;
   }
   aside span {
-    background: #edf1f8;
+    background: var(--tint);
     padding: 13px 10px;
     border-radius: 9px;
     display: flex;
@@ -308,21 +273,6 @@
     font-size: 14px;
     font-weight: bold;
   }
-  [data-game="back"] {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    padding: 0;
-  }
-  [data-game="back"] svg {
-    width: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
   [data-game="toggle"] {
     display: none;
     flex: none;
@@ -337,7 +287,7 @@
   footer button,
   [role="status"] {
     font-weight: bold;
-    color: #2048ce;
+    color: var(--accent);
   }
   [data-game="menu"] {
     position: fixed;
@@ -402,6 +352,19 @@
       gap: 6px;
       min-height: 58px;
     }
+    header [data-brand] {
+      border: none;
+      padding: 0;
+      flex: none;
+    }
+    header nav a:first-child,
+    header nav span {
+      display: none;
+    }
+    header nav a {
+      width: 40px;
+      justify-content: center;
+    }
     aside small {
       display: block;
     }
@@ -458,6 +421,20 @@
         width: 32px;
         height: 32px;
       }
+    }
+  }
+  @media (max-width: 420px) {
+    header {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+    time {
+      position: static;
+      transform: none;
+      order: 1;
+      flex-basis: 100%;
+      text-align: center;
+      padding-bottom: 6px;
     }
   }
 }

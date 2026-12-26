@@ -5,7 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 import {
   formatTime,
@@ -14,6 +14,7 @@ import {
   type Point,
   type Round,
 } from "../../lib/api";
+import { SiteHeader } from "../../SiteHeader";
 import { best } from "../leaderboard/bests";
 import { Results } from "../leaderboard/Results";
 import { Board } from "./Board";
@@ -109,19 +110,8 @@ function Play({
       : "Personal best · " + formatTime(personal);
   return (
     <main data-page="game">
-      <header>
-        <button
-          aria-label="Back to gallery"
-          data-game="back"
-          onClick={() => void navigate("/")}
-          type="button"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M20 12H4m7-7-7 7 7 7" />
-          </svg>
-        </button>
+      <SiteHeader levelId={level.id}>
         <h1>{level.name}</h1>
-        <small>{bestLabel}</small>
         <button
           aria-expanded={open}
           data-game="toggle"
@@ -130,7 +120,7 @@ function Play({
           Targets
         </button>
         <Clock key={received} received={received} round={round} />
-      </header>
+      </SiteHeader>
       <section>
         <aside data-open={open}>
           <small>{bestLabel}</small>
@@ -259,9 +249,7 @@ function Waiting({
 }) {
   return (
     <main data-page="gallery">
-      <header>
-        <Link to="/">← Gallery</Link>
-      </header>
+      <SiteHeader />
       {error ? (
         <p role="alert">
           {error} {retry && <button onClick={retry}>Retry</button>}

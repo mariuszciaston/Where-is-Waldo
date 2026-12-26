@@ -231,3 +231,31 @@ for (const scene of scenes) {
     });
   }
 }
+
+test("site navigation keeps the current scene and round", async ({
+  page,
+}, info) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  const scenesLink = nav.getByRole("link", { name: "Scenes" });
+  const scoresLink = nav.getByRole("link", { name: "Leaderboards" });
+  await expect(scenesLink).toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: "Play Space Station" }).click();
+  await expect(page).toHaveURL(/\/rounds\/[^/]+$/);
+  const round = page.url();
+  await scoresLink.click();
+  await expect(scoresLink).toHaveAttribute("aria-current", "page");
+  await expect(
+    page.getByRole("link", { name: "Space Station" }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("status")).toHaveCount(0);
+  if (process.env.WALDO_SCREENSHOTS)
+    await page.screenshot({
+      path: `${process.env.WALDO_SCREENSHOTS}/${info.project.name}-scores.png`,
+      fullPage: true,
+    });
+  await scenesLink.click();
+  await page.getByRole("link", { name: "Resume Space Station" }).click();
+  await expect(page).toHaveURL(round);
+  await expect(page.getByRole("application")).toBeVisible();
+});
