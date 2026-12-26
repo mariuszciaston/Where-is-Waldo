@@ -1,0 +1,119 @@
+[data-page="scores"] {
+  width: min(90%, 640px);
+  margin: auto;
+  padding-bottom: 48px;
+  font-variant-numeric: tabular-nums;
+  header {
+    border-bottom: 1px solid #8794ab66;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  h1 {
+    font-size: clamp(36px, 8vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    font-weight: 900;
+    margin: 40px 0 16px;
+  }
+  time {
+    color: #2048ce;
+    font-size: clamp(32px, 8vw, 54px);
+    font-weight: bold;
+  }
+  p,
+  label,
+  th {
+    color: #455470;
+  }
+  > p,
+  form {
+    border: 1px solid #dfe4ec;
+    border-radius: 14px;
+    background: white;
+    padding: clamp(16px, 4vw, 28px);
+    margin-top: 24px;
+  }
+  h2 {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: -0.035em;
+    margin-bottom: 12px;
+  }
+  label,
+  th {
+    font-size: 14px;
+  }
+  input {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    font-size: 16px;
+    color: #152440;
+    padding: 10px 12px;
+    margin: 6px 0 14px;
+    border-radius: 8px;
+    border: 1px solid #8794ab;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 24px 0;
+  }
+  button,
+  a {
+    display: inline-flex;
+    align-items: center;
+    font-weight: bold;
+    min-height: 44px;
+    color: #2048ce;
+  }
+  nav a,
+  form button {
+    border-radius: 24px;
+    background: #edf1f8;
+    padding: 0 16px;
+  }
+  form button + button {
+    margin-left: 8px;
+  }
+  [aria-current],
+  [type="submit"],
+  nav:not([aria-label]) a:first-child {
+    color: white;
+    background: #2048ce;
+  }
+  button:disabled {
+    opacity: 0.6;
+  }
+  a:hover,
+  button:enabled:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  [role="alert"] {
+    color: #972620;
+  }
+  table {
+    width: 100%;
+    text-align: left;
+  }
+  th,
+  td {
+    border-bottom: 1px solid #dfe4ec;
+    padding: 14px 6px;
+  }
+  td:first-child {
+    width: 15%;
+    color: #2048ce;
+    font-weight: bold;
+  }
+  td:nth-child(2) {
+    overflow-wrap: anywhere;
+  }
+  td:last-child,
+  th:last-child {
+    text-align: right;
+    font-weight: bold;
+  }
+}

@@ -15,6 +15,7 @@ import {
   type Round,
 } from "../../lib/api";
 import { best } from "../leaderboard/bests";
+import { Results } from "../leaderboard/Results";
 import { Board } from "./Board";
 import { TargetMenu } from "./TargetMenu";
 import { problem, restore, type Snapshot, useRound } from "./useRound";
@@ -98,14 +99,7 @@ function Play({
       <Waiting error="This round was abandoned. Return to the gallery to resume your latest round." />
     );
   if (round.status === "finished")
-    return (
-      <main data-page="gallery">
-        <Link to="/">Gallery</Link>
-        <div role="status">{message}</div>
-        <p>{formatTime(round.elapsedMs)}</p>
-        <Link to={"/play/" + level.id}>Replay</Link>
-      </main>
-    );
+    return <Results key={round.id} round={round} />;
   const found = new Set(round.finds.map((f) => f.targetId));
   const personal = best(level.id);
   return (
