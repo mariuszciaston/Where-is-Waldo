@@ -29,7 +29,7 @@ export default defineConfig([
       "tailwindcss/no-arbitrary-value": "warn",
       "tailwindcss/no-custom-classname": [
         "warn",
-        { whitelist: ["custom\\-*"] },
+        { whitelist: ["custom\\-*", "fab", "fa-github", "fa-2x"] },
       ],
       "tailwindcss/no-contradicting-classname": "warn",
     },

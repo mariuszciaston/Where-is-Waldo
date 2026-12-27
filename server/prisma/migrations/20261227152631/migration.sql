@@ -55,6 +55,9 @@ CREATE TABLE "Score" (
     CONSTRAINT "Score_pkey" PRIMARY KEY ("roundId")
 );
 
+-- CreateIndex
+CREATE UNIQUE INDEX "Round_ownerId_levelId_key" ON "Round"("ownerId", "levelId") WHERE ("status" = 'active');
+
 -- AddForeignKey
 ALTER TABLE "Target" ADD CONSTRAINT "Target_levelId_fkey" FOREIGN KEY ("levelId") REFERENCES "Level"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 

@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider        = "prisma-client"
+  previewFeatures = ["partialIndexes"]
+  output          = "../generated/prisma"
 }
 
 datasource db {
@@ -48,6 +49,8 @@ model Round {
   status     RoundStatus @default(active)
   finds      Find[]
   score      Score?
+
+  @@unique([ownerId, levelId], where: { status: "active" })
 }
 
 model Find {

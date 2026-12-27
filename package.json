@@ -9,13 +9,16 @@
 	"type": "module",
 	"scripts": {
 		"dev": "concurrently -n \"SERVER,CLIENT\" -c \"red,blue\" \"npm run dev -w server\" \"npm run dev -w client\"",
-		"db+dev": "npm run db:start -w server && concurrently -n \"SERVER,CLIENT\" -c \"red,blue\" \"npm run dev -w server\" \"npm run dev -w client\"",
+		"db+dev": "npm run db:start -w server && npm run dev",
 		"lint:fix": "npm run lint:fix --workspaces",
-		"format": "prettier --write .",
+		"format": "npm run format --workspaces",
 		"clean": "concurrently -n \"SERVER,CLIENT\" -c \"red,blue\" \"npm run clean -w server\" \"npm run clean -w client\"",
 		"build": "npm run prisma:generate -w server && concurrently -n \"SERVER,CLIENT\" -c \"red,blue\" \"npm run build -w server\" \"npm run build -w client\"",
 		"start": "concurrently -n \"SERVER,CLIENT\" -c \"red,blue\" \"npm run start -w server\" \"npm run preview -w client\"",
-		"test:e2e": "playwright test"
+		"test:e2e": "playwright test",
+		"lint": "npm run lint --workspaces",
+		"format:check": "npm run format:check --workspaces",
+		"test": "npm test --workspaces"
 	},
 	"keywords": [],
 	"author": "Mariusz Ciastoń",
