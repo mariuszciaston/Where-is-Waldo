@@ -1,6 +1,6 @@
 # Where's Waldo
 
-A Photo Tagging App
+A Photo Tagging App with Playwright end-to-end testing.
 
 [Live Demo](https://where-is-waldo-16c4.onrender.com/) :point_left: <br><br>
 
